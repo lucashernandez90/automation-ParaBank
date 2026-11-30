@@ -26,4 +26,9 @@ class LoginPage(BasePage):
             return True
         except TimeoutException:
             return False
-        
+
+    def open(self):
+        self.driver.get(RegisterData.URL_SITE)
+
+    def get_error_message(self):
+        return self.wait.until(EC.visibility_of_element_located(LoginLocators.LOGIN_ERROR)).text

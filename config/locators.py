@@ -30,7 +30,7 @@ class LoginLocators:
     LOGIN_BUTTON = (By.XPATH, "//input[@value= 'Log In']")
 
     LOGOUT_LINK = (By.LINK_TEXT, "Log Out")   
-    LOGIN_ERROR = (By.CSS_SELECTOR, "#rightPanel p.error")
+    LOGIN_ERROR = (By.XPATH, "//div[@id='rightPanel']//p[@class='error']")
 
 class TransferFundsLocators:
 
