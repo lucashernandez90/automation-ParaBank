@@ -21,7 +21,7 @@ class RegisterLocators:
 
     WELCOME_TITLE = (By.XPATH, "//div[@id='rightPanel']//h1[@class='title']")
     SUCCESS_MESSAGE = (By.XPATH, "//div[@id='rightPanel']//p")
-    LOGIN_ERROR = (By.XPATH, "//div[@id='rightPanel']//p[@class='error']")
+    FIELD_ERROR = "//*[@id='{}']"
 
 class LoginLocators:
 

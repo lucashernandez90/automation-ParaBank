@@ -8,6 +8,8 @@ from config.settings import RegisterData
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.by import By
+
 
 class RegisterPage(BasePage):
 
@@ -51,3 +53,7 @@ class RegisterPage(BasePage):
             return "already exists" in element.text.lower()
         except TimeoutException:
             return False
+
+    def register_get_error_message(self, error_id):
+        locator = (By.XPATH, RegisterLocators.FIELD_ERROR.format(error_id))
+        return self.wait.until(EC.visibility_of_element_located(locator)).text
