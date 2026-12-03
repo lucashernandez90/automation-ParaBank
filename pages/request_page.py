@@ -29,3 +29,6 @@ class RequestPage(BasePage):
 
     def get_loan_status(self):
         return self.wait.until(EC.visibility_of_element_located(RequestLoanLocators.LOAN_STATUS)).text
+
+    def get_loan_error_message(self):
+        return self.wait.until(EC.visibility_of_element_located(RequestLoanLocators.REQUEST_ERROR)).text

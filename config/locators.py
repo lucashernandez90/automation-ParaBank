@@ -82,6 +82,8 @@ class RequestLoanLocators:
     SUCCESS_LOAN_MESSAGE = (By.ID, "loanRequestApproved")
     LOAN_STATUS = (By.ID, "loanStatus")
 
+    REQUEST_ERROR = (By.XPATH, "//div[@id='requestLoanError']//p[@class='error']")
+    
 class UpdateLocators:
 
     LINK_UPDATE_PROFILE = (By.XPATH, "//a[text()= 'Update Contact Info']")
