@@ -69,6 +69,7 @@ class BillPaymentLocators:
 
     RESULT_TITLE = (By.XPATH, "//div[@id= 'billpayResult']//h1[@class='title']")
     RESULT_MESSAGE = (By.XPATH, "//div[@id= 'billpayResult']//p")
+    BILL_FIELD_ERROR = "//*[@id='{}']"
 
 class RequestLoanLocators:
 
