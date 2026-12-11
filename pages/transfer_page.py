@@ -16,6 +16,8 @@ class TransferPage(BasePage):
         self.wait.until(EC.visibility_of_element_located(TransferFundsLocators.AMOUNT_INPUT)).send_keys(amount)
         logging.info("amount transfered")
 
+        time.sleep(2) #se tirar o sleep nao funciona
+
         self.wait.until(EC.visibility_of_element_located(TransferFundsLocators.TRANSFER_BUTTON)).click()
         logging.info("button transfered clicked")
 

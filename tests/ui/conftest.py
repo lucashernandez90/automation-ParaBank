@@ -3,6 +3,7 @@ import uuid
 import pytest
 from config.browser import create_driver
 from pages.register_page import RegisterPage
+from pages.login_page import LoginPage
 
 @pytest.fixture
 def driver():
@@ -22,13 +23,18 @@ def user_data():
 @pytest.fixture
 def registered_user(driver, user_data):
     page = RegisterPage(driver)
+
     page.open()
+
     page.register(
         username=user_data["username"],
         password=user_data["password"],
         confirm=user_data["password"],
     )
+
+
     return user_data
+
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)

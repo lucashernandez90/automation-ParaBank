@@ -23,6 +23,8 @@ class UpdatePage(BasePage):
         self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_PHONE)).send_keys(phone)
         logging.info("update blanks filled")
 
+        time.sleep(2)
+
         self.wait.until(EC.element_to_be_clickable(UpdateLocators.BUTTON_UPDATE_PROFILE)).click()
         logging.info("clicked update button")
 

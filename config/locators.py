@@ -76,7 +76,7 @@ class RequestLoanLocators:
     LINK_REQUEST_LOAN = (By.XPATH, "//a[text()= 'Request Loan']")
     INPUT_LOAN_AMOUNT = (By.XPATH, "//input[@id= 'amount']")
     INPUT_DOWN_PAYMENT = (By.XPATH, "//input[@id= 'downPayment']")
-    BUTTON_APPLY_LOAN = (By.XPATH, "//input[@value= 'Apply Now']")
+    BUTTON_APPLY_LOAN = (By.XPATH, "//input[@class= 'button']")
 
     SUCCESS_LOAN_TITLE = (By.XPATH, "//h1[normalize-space()='Loan Request Processed']")
     SUCCESS_LOAN_MESSAGE = (By.ID, "loanRequestApproved")

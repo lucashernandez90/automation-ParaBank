@@ -20,15 +20,15 @@ class RegisterData:
     CONFIRM_INPUT = "lucas123"
 
 class TransferData:
-    AMOUNT = "500"
+    AMOUNT = "10"
 
 class BillPaymentData:
     ACCOUNT = "14787"
-    AMOUNT  = "300"
+    AMOUNT  = "50"
 
 class LoanData:
-    LOAN_AMMOUNT = "500"
-    DOWN_PAYMENT = "100"
+    LOAN_AMMOUNT = "20"
+    DOWN_PAYMENT = "5"
 
 class UpdateData:
     UPDATE_FIRST_NAME = "Rubens"
