@@ -39,4 +39,10 @@ def pytest_runtest_makereport(item, call):
         driver = item.funcargs.get("driver")
         if driver:
             os.makedirs("screenshots", exist_ok=True)
-            driver.save_screenshot(f"screenshots/{item.name}.png")
+            screenshot_path = (f"screenshots/{item.name}.png")
+            driver.save_screenshot(screenshot_path)
+
+            print(f"Teste: {item.name}")
+            print(f"URL atual: {driver.current_url}")
+            print(f"Título: {driver.title}")
+            print(f"Screenshot: {screenshot_path}")
