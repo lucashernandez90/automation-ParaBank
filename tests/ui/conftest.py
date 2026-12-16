@@ -25,16 +25,14 @@ def registered_user(driver, user_data):
     page = RegisterPage(driver)
 
     page.open()
-
     page.register(
         username=user_data["username"],
         password=user_data["password"],
         confirm=user_data["password"],
     )
 
-
+    page.get_welcome_title()
     return user_data
-
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
