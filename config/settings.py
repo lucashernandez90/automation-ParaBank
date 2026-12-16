@@ -1,11 +1,11 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
+import os
 
 class RegisterData:
     
-    URL_SITE = "https://parabank.parasoft.com/parabank/index.htm" 
-
+    URL_SITE = os.getenv("BASE_URL", "https://parabank.parasoft.com/parabank/index.htm")
     FIRSTNAME_INPUT = "lucas"
     LASTNAME_INPUT = "oliveira"
     ADDRESS_INPUT = "Rua Anonima"

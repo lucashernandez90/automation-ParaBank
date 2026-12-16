@@ -11,10 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HEADLESS: "true"
+      BASE_URL: "http://localhost:8080/parabank/index.htm"
 
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
+
+      - name: Subir o ParaBank local
+        run: docker run -d --name parabank -p 8080:8080 parasoft/parabank
 
       - name: Instalar o Python
         uses: actions/setup-python@v5
@@ -24,6 +28,19 @@ jobs:
 
       - name: Instalar dependências
         run: pip install -r requirements.txt
+
+      - name: Esperar o ParaBank ficar pronto
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8080/parabank/index.htm > /dev/null; then
+              echo "ParaBank pronto"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "ParaBank não subiu"
+          docker logs parabank
+          exit 1
 
       - name: Rodar os testes smoke
         run: python -m pytest tests/ui -m smoke -v
