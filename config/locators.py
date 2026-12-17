@@ -96,5 +96,5 @@ class UpdateLocators:
     INPUT_UPDATE_PHONE = (By.XPATH, "//input[@id= 'customer.phoneNumber']")
     BUTTON_UPDATE_PROFILE = (By.XPATH, "//input[@value= 'Update Profile']")
 
-    UPDATE_TITLE = (By.XPATH, "//div[@id= 'updateProfileResult']//h1[@class='title']")
+    UPDATE_TITLE = (By.XPATH, "//h1[normalize-space()= 'Profile Updated']")
     UPDATE_MESSAGE = (By.XPATH, "//div[@id= 'updateProfileResult']//p")
