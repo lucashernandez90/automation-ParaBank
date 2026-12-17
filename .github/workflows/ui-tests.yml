@@ -45,6 +45,10 @@ jobs:
       - name: Rodar os testes smoke
         run: python -m pytest tests/ui -m smoke -v
 
+      - name: Mostrar log do ParaBank (se falhar)
+        if: failure()
+        run: docker logs parabank --tail 200
+
       - name: Guardar screenshots das falhas
         if: always()
         uses: actions/upload-artifact@v4

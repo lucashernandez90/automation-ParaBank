@@ -14,13 +14,13 @@ class UpdatePage(BasePage):
 
         self.wait.until(EC.element_to_be_clickable(UpdateLocators.LINK_UPDATE_PROFILE)).click()
 
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_FIRST_NAME)).send_keys(firstName)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_LAST_NAME)).send_keys(lastName)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_ADDRESS)).send_keys(address)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_CITY)).send_keys(city)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_STATE)).send_keys(state)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_ZIP_CODE)).send_keys(zipCode)
-        self.wait.until(EC.visibility_of_element_located(UpdateLocators.INPUT_UPDATE_PHONE)).send_keys(phone)
+        self.fill(UpdateLocators.INPUT_UPDATE_FIRST_NAME, firstName)
+        self.fill(UpdateLocators.INPUT_UPDATE_LAST_NAME, lastName)
+        self.fill(UpdateLocators.INPUT_UPDATE_ADDRESS, address)
+        self.fill(UpdateLocators.INPUT_UPDATE_CITY, city)
+        self.fill(UpdateLocators.INPUT_UPDATE_STATE, state)
+        self.fill(UpdateLocators.INPUT_UPDATE_ZIP_CODE, zipCode)
+        self.fill(UpdateLocators.INPUT_UPDATE_PHONE, phone)
         logging.info("update blanks filled")
 
         time.sleep(2)
